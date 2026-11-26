@@ -1,0 +1,14 @@
+interface:
+  display_name: Power Apps UX Design
+  short_description: Design polished, intuitive Power Apps
+  default_prompt: Use $power-apps-ux-design to make this Power App more visually distinctive
+    and easier to use.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

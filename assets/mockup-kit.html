@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power Apps mock-up kit</title>
+<!--
+  House-style mock-up kit for Power Apps canvas apps.
+  Every CSS variable equals an App.Formulas token in references/house-style.md.
+  Font sizes are px = modern control Size. Spacing, sizes, radius and borders are 1:1 and on the house scale:
+    spacing 4 8 12 16 24 32 48 · sizes 32 40 44 48 56 64 72 380 · text 12 14 16 20 24 28 · lines 16 20 24 28 32 36.
+  Every component carries data-pa = the Power Apps control that builds it.
+  To mock a new app: copy this file, pick the accent, replace the SAMPLE SCREEN blocks,
+  use kit components (add missing ones from the same tokens), real wording, realistic and longest data.
+-->
+<style>
+:root{
+  --clrAccent:#0B6E79; --clrAccentPressed:#095861; --clrAccentTint:#E7F0F2; --clrOnAccent:#FFFFFF;
+  --clrCanvas:#F4F5F7; --clrSurface:#FFFFFF; --clrBorder:#D9DDE2; --clrDivider:#EBEDF0; --clrInputBorder:#8C949E;
+  --clrText:#1B1F24; --clrTextSecondary:#5B6470; --clrTextTertiary:#6B7480;
+  --clrSuccess:#1F7A3D; --clrSuccessTint:#E8F5EC; --clrWarning:#8A5A00; --clrWarningTint:#FFF4DC;
+  --clrDanger:#B42318; --clrDangerTint:#FDECEA; --clrInfo:#1E5AA8; --clrInfoTint:#E8F0FB;
+  --typeDisplay:28px; --typeDisplayCompact:24px; --typeTitle:20px; --typeSubtitle:16px; --typeBody:14px; --typeCaption:12px;
+  --lineCaption:16px; --lineBody:20px; --lineSubtitle:24px; --lineTitle:28px; --lineDisplayCompact:32px; --lineDisplay:36px;
+  --spXS:4px; --spS:8px; --spM:12px; --spL:16px; --spXL:24px; --spXXL:32px; --spXXXL:48px;
+  --radS:6px; --radM:8px; --radL:12px;
+  --sizeAppBar:56px; --sizeMark:32px; --sizeInput:40px; --sizeRow:64px; --sizeChip:32px; --sizeChipCompact:44px;
+  --sizeListPane:380px; --sizeBar:4px; --tapMin:44px; --tapCompact:48px;
+  --font:'Segoe UI','Segoe UI Web (West European)',-apple-system,BlinkMacSystemFont,Roboto,'Helvetica Neue',sans-serif;
+}
+*{box-sizing:border-box}
+p{margin:0}
+body{margin:0;background:#E9EBEE;color:var(--clrText);font-family:var(--font);font-size:var(--typeBody);line-height:var(--lineBody)}
+
+.kit-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px 16px;background:#fff;border-bottom:1px solid var(--clrBorder);position:sticky;top:0;z-index:5}
+.kit-bar button{font:inherit;padding:4px 12px;border:1px solid var(--clrBorder);border-radius:6px;background:#fff;cursor:pointer}
+.kit-sw{width:24px;height:24px;border-radius:6px;border:2px solid #fff;outline:1px solid var(--clrBorder);cursor:pointer}
+.kit-stage{display:flex;flex-wrap:wrap;gap:32px;padding:24px;align-items:flex-start;justify-content:flex-start}
+.kit-frame-label{font-size:12px;line-height:16px;color:var(--clrTextSecondary);margin:0 0 8px}
+.frame-wide{position:relative;width:1366px;height:768px;zoom:.62;border:1px solid var(--clrBorder);border-radius:12px;overflow:hidden;background:var(--clrCanvas);--kl:24px}
+body.real .frame-wide{zoom:1}
+.frame-compact{position:relative;width:390px;height:844px;border:1px solid var(--clrBorder);border-radius:32px;overflow:hidden;background:var(--clrCanvas);--kl:16px}
+
+.pa-screen{display:flex;flex-direction:column;height:100%;background:var(--clrCanvas);overflow:hidden}
+.pa-scroll{flex:1;overflow:auto}
+.pa-appbar{height:var(--sizeAppBar);flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 var(--spXL);background:var(--clrSurface);border-bottom:1px solid var(--clrDivider)}
+.frame-compact .pa-appbar{padding:0 var(--spL)}
+.pa-brand{display:flex;align-items:center;gap:var(--spM)}
+.pa-mark{width:var(--sizeMark);height:var(--sizeMark);border-radius:var(--radM);background:var(--clrAccent);color:var(--clrOnAccent);font-weight:700;font-size:var(--typeCaption);display:flex;align-items:center;justify-content:center}
+.pa-appname{font-size:var(--typeSubtitle);line-height:var(--lineSubtitle);font-weight:600}
+.pa-avatar{width:var(--sizeMark);height:var(--sizeMark);border-radius:50%;background:var(--clrAccentTint);color:var(--clrAccent);font-weight:700;font-size:var(--typeCaption);display:flex;align-items:center;justify-content:center}
+
+.pa-body{padding:var(--spXL);display:grid;grid-template-columns:var(--sizeListPane) minmax(0,1fr);gap:var(--spXL);align-items:start}
+.frame-compact .pa-body{padding:var(--spL);display:block}
+.pa-title{font-size:var(--typeTitle);line-height:var(--lineTitle);font-weight:600}
+.pa-summary{font-size:var(--typeCaption);line-height:var(--lineCaption);color:var(--clrTextSecondary);margin:var(--spXS) 0 var(--spL)}
+.pa-section{font-size:var(--typeSubtitle);line-height:var(--lineSubtitle);font-weight:600;margin:var(--spXL) 0 var(--spS)}
+
+.pa-chips{display:flex;flex-wrap:wrap;gap:var(--spS);margin-bottom:var(--spL)}
+.pa-chip{font:inherit;font-size:var(--typeCaption);line-height:var(--lineCaption);height:var(--sizeChip);padding:0 var(--spM);border-radius:999px;border:1px solid var(--clrBorder);background:var(--clrSurface);color:var(--clrTextSecondary);cursor:pointer}
+.frame-compact .pa-chip{height:var(--sizeChipCompact);padding:0 var(--spL)}
+.pa-chip.is-on{background:var(--clrAccentTint);border-color:var(--clrAccent);color:var(--clrAccent);font-weight:600}
+
+.pa-list{background:var(--clrSurface);border:1px solid var(--clrBorder);border-radius:var(--radM);overflow:hidden}
+.pa-row{display:flex;justify-content:space-between;align-items:center;gap:var(--spS);min-height:var(--sizeRow);padding:var(--spM) var(--spL) var(--spM) var(--spM);border-bottom:1px solid var(--clrDivider);border-left:var(--sizeBar) solid transparent}
+.pa-row:last-child{border-bottom:none}
+.pa-row.is-selected{background:var(--clrAccentTint);border-left-color:var(--clrAccent)}
+.pa-row-primary{font-size:var(--typeBody);line-height:var(--lineBody);font-weight:600}
+.pa-row-meta{font-size:var(--typeCaption);line-height:var(--lineCaption);color:var(--clrTextSecondary);margin-top:var(--spXS)}
+.pa-row-end{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:var(--spXS)}
+
+.pa-card{background:var(--clrSurface);border:1px solid var(--clrBorder);border-radius:var(--radL);overflow:hidden}
+.pa-card-body{padding:var(--spXL)}
+.frame-compact .pa-card-body{padding:var(--spL)}
+.pa-signature{background:var(--clrAccent);color:var(--clrOnAccent);padding:var(--spXL)}
+.frame-compact .pa-signature{padding:var(--spL)}
+.pa-signature-eyebrow{font-size:var(--typeCaption);line-height:var(--lineCaption)}
+.pa-signature-title{font-size:var(--typeDisplay);line-height:var(--lineDisplay);font-weight:600;margin-top:var(--spXS)}
+.frame-compact .pa-signature-title{font-size:var(--typeDisplayCompact);line-height:var(--lineDisplayCompact)}
+.pa-signature-sub{font-size:var(--typeBody);line-height:var(--lineBody);margin-top:var(--spXS)}
+.pa-back{display:flex;align-items:center;gap:var(--spS);height:var(--tapMin);margin:calc(-1 * var(--spM)) 0 var(--spS);color:var(--clrOnAccent);font-size:var(--typeBody)}
+
+.pa-pairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--spL);margin-bottom:var(--spL)}
+.frame-compact .pa-pairs{grid-template-columns:1fr 1fr}
+.pa-label{font-size:var(--typeCaption);line-height:var(--lineCaption);color:var(--clrTextSecondary);margin-bottom:var(--spXS)}
+.pa-value{font-size:var(--typeBody);line-height:var(--lineBody);font-weight:600}
+.pa-note{font-size:var(--typeCaption);line-height:var(--lineCaption);color:var(--clrTextSecondary);margin-top:var(--spXS)}
+
+.pa-badges{display:flex;flex-wrap:wrap;gap:var(--spS);margin-bottom:var(--spXL)}
+.pa-badge{font-size:var(--typeCaption);line-height:var(--lineCaption);font-weight:600;padding:var(--spXS) var(--spS);border-radius:999px;white-space:nowrap;display:inline-block}
+.pa-badge.is-success{background:var(--clrSuccessTint);color:var(--clrSuccess)}
+.pa-badge.is-warning{background:var(--clrWarningTint);color:var(--clrWarning)}
+.pa-badge.is-danger{background:var(--clrDangerTint);color:var(--clrDanger)}
+.pa-badge.is-info{background:var(--clrInfoTint);color:var(--clrInfo)}
+.pa-progress{height:var(--spS);border-radius:var(--spXS);background:var(--clrDivider);margin-top:var(--spS)}
+.pa-progress>span{display:block;height:var(--spS);border-radius:var(--spXS);background:var(--clrAccent)}
+
+.pa-actions{display:flex;gap:var(--spM)}
+.pa-btn{font:inherit;font-size:var(--typeBody);font-weight:600;height:var(--tapMin);padding:0 var(--spL);border-radius:var(--radS);cursor:pointer}
+.pa-btn-primary{background:var(--clrAccent);color:var(--clrOnAccent);border:1px solid var(--clrAccent)}
+.pa-btn-primary:active{background:var(--clrAccentPressed)}
+.pa-btn-outline{background:var(--clrSurface);color:var(--clrAccent);border:1px solid var(--clrAccent)}
+.pa-actionbar{flex:none;display:flex;gap:var(--spS);padding:var(--spM) var(--spL);background:var(--clrSurface);border-top:1px solid var(--clrDivider)}
+.pa-actionbar .pa-btn{height:var(--tapCompact)}
+.pa-actionbar .pa-btn-outline{flex:1}.pa-actionbar .pa-btn-primary{flex:2}
+
+.pa-tabbar{flex:none;display:flex;height:var(--sizeAppBar);background:var(--clrSurface);border-top:1px solid var(--clrDivider)}
+.pa-tab{flex:1;display:flex;align-items:center;justify-content:center;font-size:var(--typeCaption);line-height:var(--lineCaption);color:var(--clrTextSecondary);border-top:var(--sizeBar) solid transparent}
+.pa-tab.is-on{color:var(--clrAccent);font-weight:600;border-top-color:var(--clrAccent)}
+
+.pa-field{display:flex;flex-direction:column;gap:var(--spXS);margin-bottom:var(--spL)}
+.pa-field label{font-size:var(--typeCaption);line-height:var(--lineCaption);font-weight:600;color:var(--clrText)}
+.pa-field .pa-req{font-weight:400;color:var(--clrTextSecondary)}
+.pa-hint{font-size:var(--typeCaption);line-height:var(--lineCaption);color:var(--clrTextSecondary)}
+.pa-input{font:inherit;font-size:var(--typeBody);height:var(--sizeInput);padding:0 var(--spM);border:1px solid var(--clrInputBorder);border-radius:var(--radS);background:var(--clrSurface);color:var(--clrText);width:100%}
+.pa-field.is-error .pa-input{border-color:var(--clrDanger)}
+.pa-field.is-error .pa-hint{color:var(--clrDanger)}
+
+.pa-snackbar{display:flex;align-items:center;justify-content:space-between;gap:var(--spL);background:var(--clrText);color:#fff;border-radius:var(--radM);padding:0 var(--spS) 0 var(--spL);min-height:var(--sizeAppBar);box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.pa-snackbar button{font:inherit;font-weight:600;background:none;border:none;color:#fff;text-decoration:underline;height:var(--tapMin);padding:0 var(--spM);cursor:pointer}
+.pa-empty{text-align:center;padding:var(--spXXL) var(--spL);color:var(--clrTextSecondary)}
+.pa-empty strong{display:block;color:var(--clrText);font-size:var(--typeSubtitle);line-height:var(--lineSubtitle);margin-bottom:var(--spXS)}
+.pa-skel{display:flex;flex-direction:column;gap:var(--spS);padding:var(--spM) var(--spL);border-bottom:1px solid var(--clrDivider);min-height:var(--sizeRow);justify-content:center}
+.pa-skel span{display:block;height:var(--spM);border-radius:var(--spXS);background:var(--clrDivider)}
+
+body.show-grid .frame-wide::after,body.show-grid .frame-compact::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;
+  background-image:repeating-linear-gradient(to bottom,rgba(162,28,91,.10) 0 1px,transparent 1px 8px),
+  linear-gradient(to right,transparent var(--kl),rgba(162,28,91,.55) var(--kl),rgba(162,28,91,.55) calc(var(--kl) + 1px),transparent calc(var(--kl) + 1px)),
+  linear-gradient(to left,transparent var(--kl),rgba(162,28,91,.55) var(--kl),rgba(162,28,91,.55) calc(var(--kl) + 1px),transparent calc(var(--kl) + 1px))}
+body.show-pa [data-pa]{outline:1px dashed #A21C5B;outline-offset:-1px;position:relative}
+body.show-pa [data-pa]::after{content:attr(data-pa);position:absolute;top:0;right:0;font:600 10px/1.4 var(--font);background:#A21C5B;color:#fff;padding:0 4px;border-radius:0 0 0 4px;z-index:3;pointer-events:none}
+</style>
+</head>
+<body>
+
+<div class="kit-bar">
+  <strong>Mock-up kit</strong>
+  <span style="font-size:12px;color:var(--clrTextSecondary)">Accent:</span>
+  <span class="kit-sw" style="background:#0B6E79" title="Teal" data-acc="#0B6E79,#095861,#E7F0F2"></span>
+  <span class="kit-sw" style="background:#4338CA" title="Indigo" data-acc="#4338CA,#362DA2,#ECEBFA"></span>
+  <span class="kit-sw" style="background:#A21C5B" title="Berry" data-acc="#A21C5B,#821649,#F6E8EF"></span>
+  <span class="kit-sw" style="background:#7A2E8E" title="Plum" data-acc="#7A2E8E,#622572,#F2EAF4"></span>
+  <span class="kit-sw" style="background:#2E3A4B" title="Ink" data-acc="#2E3A4B,#252E3C,#EAEBED"></span>
+  <button id="tglPa" type="button">Show Power Apps controls</button>
+  <button id="tglGrid" type="button">Show 8 px grid and keylines</button>
+  <button id="tglReal" type="button">Wide frame at real size</button>
+</div>
+
+<div class="kit-stage">
+
+  <!-- SAMPLE SCREEN: wide (1366 x 768) -->
+  <div>
+    <p class="kit-frame-label">Wide · 1366 x 768</p>
+    <div class="frame-wide">
+      <div class="pa-screen" data-pa="Root: GroupContainer AutoLayout">
+        <div class="pa-appbar" data-pa="AppBar: GroupContainer AutoLayout">
+          <div class="pa-brand"><div class="pa-mark">TR</div><span class="pa-appname">Travel requests</span></div>
+          <div class="pa-avatar" data-pa="ModernAvatar">JD</div>
+        </div>
+        <div class="pa-scroll" data-pa="Body: scrolls">
+          <div class="pa-body">
+            <div>
+              <p class="pa-title" data-pa="ModernText">Waiting for you</p>
+              <p class="pa-summary">4 requests · 2 due this week</p>
+              <div class="pa-chips" data-pa="Chips: ModernText + OnSelect"><button class="pa-chip is-on">Waiting 4</button><button class="pa-chip">Approved</button><button class="pa-chip">Returned</button></div>
+              <div class="pa-list" data-pa="Gallery + row shell">
+                <div class="pa-row is-selected"><div><p class="pa-row-primary">Amara Okafor</p><p class="pa-row-meta">Nairobi · 12–16 Jan</p></div><div class="pa-row-end"><p class="pa-row-primary">CHF 3,480</p><span class="pa-badge is-warning">Due in 2 days</span></div></div>
+                <div class="pa-row"><div><p class="pa-row-primary">Lukas Brandt</p><p class="pa-row-meta">Bangkok · 3–7 Feb</p></div><div class="pa-row-end"><p class="pa-row-primary">CHF 4,120</p><span class="pa-badge is-warning">Due Friday</span></div></div>
+                <div class="pa-row"><div><p class="pa-row-primary">Sofía Ramírez</p><p class="pa-row-meta">New York · 9–11 Feb</p></div><div class="pa-row-end"><p class="pa-row-primary">CHF 2,950</p></div></div>
+                <div class="pa-row"><div><p class="pa-row-primary">Wei Chen</p><p class="pa-row-meta">Brussels · 2 Mar</p></div><div class="pa-row-end"><p class="pa-row-primary">CHF 640</p></div></div>
+              </div>
+            </div>
+            <div class="pa-card" data-pa="Detail card: GroupContainer">
+              <div class="pa-signature" data-pa="Signature: decision header">
+                <p class="pa-signature-eyebrow">Amara Okafor · Programme Officer</p>
+                <p class="pa-signature-title">Geneva → Nairobi</p>
+                <p class="pa-signature-sub">Regional partners workshop</p>
+              </div>
+              <div class="pa-card-body">
+                <div class="pa-pairs">
+                  <div data-pa="Label + value"><p class="pa-label">Dates</p><p class="pa-value">12–16 Jan</p><p class="pa-note">5 days</p></div>
+                  <div><p class="pa-label">Total cost</p><p class="pa-value">CHF 3,480</p><p class="pa-note">Flight 1,920 · DSA 1,560</p></div>
+                  <div><p class="pa-label">Team budget left</p><p class="pa-value">CHF 21,600</p><div class="pa-progress" data-pa="ModernProgressBar"><span style="width:62%"></span></div></div>
+                </div>
+                <div class="pa-badges" data-pa="ModernBadge"><span class="pa-badge is-success">Within travel policy</span><span class="pa-badge is-warning">Decide by Thu 8 Jan</span></div>
+                <div class="pa-actions"><button class="pa-btn pa-btn-primary" data-pa="ModernButton Primary">Approve</button><button class="pa-btn pa-btn-outline" data-pa="ModernButton Outline">Return with comment</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAMPLE SCREEN: compact list (390 x 844) -->
+  <div>
+    <p class="kit-frame-label">Compact · 390 x 844 · list</p>
+    <div class="frame-compact">
+      <div class="pa-screen">
+        <div class="pa-appbar"><div class="pa-brand"><div class="pa-mark">TR</div><span class="pa-appname">Travel requests</span></div><div class="pa-avatar">JD</div></div>
+        <div class="pa-scroll">
+          <div class="pa-body">
+            <p class="pa-title">Waiting for you</p>
+            <p class="pa-summary">4 requests · 2 due this week</p>
+            <div class="pa-chips"><button class="pa-chip is-on">Waiting 4</button><button class="pa-chip">Approved</button><button class="pa-chip">Returned</button></div>
+            <div class="pa-list">
+              <div class="pa-row"><div><p class="pa-row-primary">Amara Okafor</p><p class="pa-row-meta">Nairobi · 12–16 Jan</p></div><div class="pa-row-end"><p class="pa-row-primary">CHF 3,480</p><span class="pa-badge is-warning">Due in 2 days</span></div></div>
+              <div class="pa-row"><div><p class="pa-row-primary">Lukas Brandt</p><p class="pa-row-meta">Bangkok · 3–7 Feb</p></div><div class="pa-row-end"><p class="pa-row-primary">CHF 4,120</p><span class="pa-badge is-warning">Due Friday</span></div></div>
+              <div class="pa-row"><div><p class="pa-row-primary">Sofía Ramírez</p><p class="pa-row-meta">New York · 9–11 Feb</p></div><div class="pa-row-end"><p class="pa-row-primary">CHF 2,950</p></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="pa-tabbar" data-pa="Bottom tab bar"><div class="pa-tab is-on">Waiting</div><div class="pa-tab">My trips</div><div class="pa-tab">Team</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAMPLE SCREEN: compact detail (390 x 844) -->
+  <div>
+    <p class="kit-frame-label">Compact · 390 x 844 · detail</p>
+    <div class="frame-compact">
+      <div class="pa-screen">
+        <div class="pa-scroll">
+          <div class="pa-signature" data-pa="Signature: decision header">
+            <p class="pa-back" data-pa="ModernButton Subtle">← Requests</p>
+            <p class="pa-signature-eyebrow">Amara Okafor · Programme Officer</p>
+            <p class="pa-signature-title">Geneva → Nairobi</p>
+            <p class="pa-signature-sub">Regional partners workshop</p>
+          </div>
+          <div class="pa-card-body">
+            <div class="pa-pairs">
+              <div><p class="pa-label">Dates</p><p class="pa-value">12–16 Jan</p></div>
+              <div><p class="pa-label">Total cost</p><p class="pa-value">CHF 3,480</p></div>
+            </div>
+            <p class="pa-label">Team budget left</p><p class="pa-value">CHF 21,600</p>
+            <div class="pa-progress" style="margin-bottom:var(--spL)"><span style="width:62%"></span></div>
+            <div class="pa-badges"><span class="pa-badge is-success">Within travel policy</span><span class="pa-badge is-warning">Decide by Thu</span></div>
+          </div>
+        </div>
+        <div class="pa-actionbar" data-pa="Sticky action bar"><button class="pa-btn pa-btn-outline">Return</button><button class="pa-btn pa-btn-primary">Approve</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPONENTS -->
+  <div style="width:390px">
+    <p class="kit-frame-label">Components</p>
+    <div class="pa-card"><div class="pa-card-body">
+      <p class="pa-section" style="margin-top:0" data-pa="Section heading: ModernText">Trip details</p>
+      <div class="pa-field" data-pa="Field: label + ModernTextInput"><label for="k1">Purpose of travel <span class="pa-req">Required</span></label><input id="k1" class="pa-input" value="Regional partners workshop"><span class="pa-hint">Shown to your approver</span></div>
+      <div class="pa-field is-error"><label for="k2">Return date</label><input id="k2" class="pa-input" value="10 Jan"><span class="pa-hint">Return date is before departure (12 Jan). Pick 12 Jan or later.</span></div>
+      <p class="pa-section">Loading</p>
+      <div class="pa-list" data-pa="Skeleton rows"><div class="pa-skel"><span style="width:48%"></span><span style="width:32%"></span></div><div class="pa-skel"><span style="width:56%"></span><span style="width:24%"></span></div></div>
+      <p class="pa-section">Confirmation</p>
+      <div class="pa-snackbar" data-pa="Snackbar: GroupContainer + Timer"><span>Approved · Amara has been told</span><button>Undo</button></div>
+      <div class="pa-empty" data-pa="Empty state"><strong>Nothing waiting for you</strong>New requests appear here as soon as they're submitted.</div>
+    </div></div>
+  </div>
+
+</div>
+
+<script>
+document.querySelectorAll('.kit-sw').forEach(function(sw){
+  sw.addEventListener('click',function(){
+    var a=sw.dataset.acc.split(','),r=document.documentElement.style;
+    r.setProperty('--clrAccent',a[0]);r.setProperty('--clrAccentPressed',a[1]);r.setProperty('--clrAccentTint',a[2]);
+  });
+});
+document.getElementById('tglPa').addEventListener('click',function(){document.body.classList.toggle('show-pa')});
+document.getElementById('tglGrid').addEventListener('click',function(){document.body.classList.toggle('show-grid')});
+document.getElementById('tglReal').addEventListener('click',function(){document.body.classList.toggle('real')});
+</script>
+</body>
+</html>
